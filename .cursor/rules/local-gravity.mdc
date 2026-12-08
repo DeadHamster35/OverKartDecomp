@@ -1,0 +1,19 @@
+---
+description: Reimplement local gravity / extreme slopes / loop physics for Mario Kart 64 custom courses. Read this when the user asks for local gravity, gravity mesh, extreme slopes, or the lost gravity work.
+alwaysApply: false
+---
+
+# Local gravity
+
+The feature was implemented and then **lost**. There is no remaining gravity code.
+
+Read and follow the full handoff before writing anything:
+
+- `OverKartDecomp/docs/local-gravity-handoff.md`
+- `Tarmac64/docs/local-gravity-handoff.md`
+
+Those two files must stay identical.
+
+Do not invent a new design. One-sided authored normals. `−Up` gravity. Real `DistanceZX`. Persist-Fwd steer with Rodrigues `LastHeading − heading`. Hop along Up. Local Slipang. Do not clamp DistanceZX, do not blank the regular floor on exit, do not test backfaces, do not call `MakeAlignMatrix(upX, upY, upZ, heading)`.
+
+Library files under `src/OverKartLibrary/` must stay identical in AmpedUpDecomp, OverKartDecomp, and LibraryDecomp.

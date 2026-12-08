@@ -292,9 +292,9 @@ int BannerDestCourseDefault(int slot)
 {
 	if (GameMode == GAMEMODE_BATTLE)
 	{
-		return ((s16 *) CupCourseOrder)[16 + slot];
+		return 16 + slot;
 	}
-	return ((s16 *) CupCourseOrder)[slot];
+	return slot;
 }
 
 void EventDisplayAfterHookDefault(int Player)

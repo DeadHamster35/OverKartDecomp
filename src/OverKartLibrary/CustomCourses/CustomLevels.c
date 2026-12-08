@@ -28,6 +28,8 @@ short ZFLIP, YFLIP;
 static int sStockAudioSaved = 0;
 static int sCustomMenuLive = 0;
 static int sCourseTableSaved = 0;
+static int sCupTitlesSaved = 0;
+static u64 *sStockCupTitleData[5][4];
 
 void FPSCheck(void)
 {
@@ -2028,10 +2030,73 @@ static u16 *BannerPixels(int CourseIndex)
 	return NULL;
 }
 
-/* Host dest: OverKart ((s16 *) CupCourseOrder); Amped stock cup IDs (name bars). */
+/* Host dest: OverKart linear slot; Amped stock cup IDs (name bars). */
 static int BannerDestCourse(int slot)
 {
 	return BannerDestCourseDefault(slot);
+}
+
+static MenuTexture *CupTitleList(int cup)
+{
+	switch (cup)
+	{
+	case 0:
+		return Seg2MushroomCupTitleTexture;
+	case 1:
+		return Seg2FlowerCupTitleTexture;
+	case 2:
+		return Seg2StarCupTitleTexture;
+	case 3:
+		return Seg2SpecialCupTitleTexture;
+	default:
+		return Seg2BattleTitleTexture;
+	}
+}
+
+/* Packed cup-select name lists are stock US order in segment 2. Point them
+ * at D_800E7DC4[CupCourseOrder] so OverKart identity cups and Amped stock
+ * cups both show the banner pixels SetBanners just wrote. */
+static void SyncCupTitleBars(int custom)
+{
+	int cup;
+	int pos;
+	int courseId;
+	MenuTexture *packed;
+	MenuTexture *course;
+
+	for (cup = 0; cup < 5; cup++)
+	{
+		packed = (MenuTexture *) GetTBPointer(CupTitleList(cup));
+		if (packed == NULL)
+		{
+			continue;
+		}
+		for (pos = 0; pos < 4; pos++)
+		{
+			if (sCupTitlesSaved == 0)
+			{
+				sStockCupTitleData[cup][pos] = packed[pos].TextureData;
+			}
+			if (custom != 0)
+			{
+				courseId = ((s16 *) CupCourseOrder)[cup * 4 + pos];
+				if ((courseId < 0) || (courseId >= 20))
+				{
+					continue;
+				}
+				course = (MenuTexture *) GetTBPointer(D_800E7DC4[courseId]);
+				if ((course != NULL) && (course->TextureData != NULL))
+				{
+					packed[pos].TextureData = course->TextureData;
+				}
+			}
+			else if (sCupTitlesSaved != 0)
+			{
+				packed[pos].TextureData = sStockCupTitleData[cup][pos];
+			}
+		}
+	}
+	sCupTitlesSaved = 1;
 }
 
 static void LoadCustomBanner(int slot)
@@ -2139,6 +2204,7 @@ void SetBanners(void)
 		{
 			LoadCustomBanner(slot);
 		}
+		SyncCupTitleBars(1);
 	}
 	else
 	{
@@ -2152,6 +2218,7 @@ void SetBanners(void)
 		{
 			RestoreStockBanner(slot);
 		}
+		SyncCupTitleBars(0);
 	}
 }
 

@@ -50,7 +50,8 @@ struct GfxPool {
     /* 0x0EAC0 */ Mtx MTXShadow[MTX_SHADOW_POOL_SIZE]; // Matrix shadow characters
     /* 0x0F2C0 */ Mtx MTXKart[MTX_KART_POOL_SIZE];     // Matrix Kart characters
     /* 0x0FAC0 */ Mtx MTXEffect[MTX_EFFECT_POOL_SIZE]; // Matrix misc effects
-    /* 0x19FC0 */ Mtx MTXArr[4];                       // Matrix Unused array
+    /* 0x19FC0 */ LookAt LookAt[4];                    // Viewport env-map look-at (overlays unused MTXArr)
+    /* 0x1A040 */ Mtx MTXArrPad[2];                    // Remainder of former MTXArr[4]
     /* 0x1A0C0 */ Gfx GFXPool[GFX_POOL_SIZE];
     /* 0x28B20 */ struct SPTask SPTask;
 }; // Size = 0x28B70

@@ -760,13 +760,16 @@ SECTIONS
 
    /*
     * ok_HeaderROM stays at 0xBE9178 in the 12MB image.
+    * Pad header + menu (0x3C00) with 0xFFFFFFFF so unused HotSwap slots are
+    * ???, not leftover ROM. FILL is a 4-byte pattern; 0xFF would store 00 00 00 FF.
     * OverKartLibrary RAM at 0x80400000; ROM for that segment starts at 0xC00000.
     */
    __romPos = 0xBE9178;
    BEGIN_SEG(ok_header_rom, 0xBE9178)
    {
+      FILL(0xFFFFFFFF)
       ok_HeaderROM = .;
-      . += ok_HeaderSize;
+      . += ok_HeaderSize + ok_MenuSize;
       . = ALIGN(0x10);
    }
    END_SEG(ok_header_rom)

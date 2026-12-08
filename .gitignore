@@ -55,7 +55,7 @@ xml/*
 
 # Torch
 include/assets/*
-tools/torch/*
+tools/torch/cmake-build-release/
 
 # no context header for now, until it's greenlit for the repo
 context_gen_header.h
@@ -93,6 +93,8 @@ expected/*
 !/assets/OverKartLibrary/**/*.bin
 !/assets/OverKartLibrary/**/*.raw
 !/assets/OverKartLibrary/**/*.RAW
+!/assets/OverKartLibrary/**/*.MIO0
+!/assets/OverKartLibrary/**/*.mio0
 !/assets/OverKart5/**/*.bin
 !/assets/OverKart5/**/*.raw
 !/assets/OverKart5/**/*.RAW

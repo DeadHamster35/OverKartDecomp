@@ -20,6 +20,13 @@
 #include "menus.h"
 #include "OverKart5Hooks.h"
 
+static void LoadViewportLookAt(Camera* Camera, s32 slot) {
+    guLookAtReflect(&DynamicP->MTXLookAt[slot], &DynamicP->LookAt[slot], Camera->CameraPos[0],
+                    Camera->CameraPos[1], Camera->CameraPos[2], Camera->LookatPos[0], Camera->LookatPos[1],
+                    Camera->LookatPos[2], Camera->UpVector[0], Camera->UpVector[1], Camera->UpVector[2]);
+    gSPLookAt(DisplayListHead++, VIRTUAL_TO_PHYSICAL(&DynamicP->LookAt[slot]));
+}
+
 Vp D_802B8880[] = {
     { { { 640, 480, 511, 0 }, { 640, 480, 511, 0 } } },
 };
@@ -830,8 +837,7 @@ void DrawFullScreen(void) {
     gSPMatrix(DisplayListHead++, VIRTUAL_TO_PHYSICAL(&DynamicP->MTXPersp[0]),
               G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
 
-    guLookAt(&DynamicP->MTXLookAt[0], Camera->CameraPos[0], Camera->CameraPos[1], Camera->CameraPos[2], Camera->LookatPos[0],
-             Camera->LookatPos[1], Camera->LookatPos[2], Camera->UpVector[0], Camera->UpVector[1], Camera->UpVector[2]);
+    LoadViewportLookAt(Camera, 0);
     if (FadeOutCounter2 == 0) {
         gSPMatrix(DisplayListHead++, VIRTUAL_TO_PHYSICAL(&DynamicP->MTXLookAt[0]),
                   G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
@@ -892,8 +898,7 @@ void DrawLeftScreen(void) {
     gSPPerspNormalize(DisplayListHead++, perspNorm);
     gSPMatrix(DisplayListHead++, VIRTUAL_TO_PHYSICAL(&DynamicP->MTXPersp[0]),
               G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-    guLookAt(&DynamicP->MTXLookAt[0], Camera->CameraPos[0], Camera->CameraPos[1], Camera->CameraPos[2], Camera->LookatPos[0],
-             Camera->LookatPos[1], Camera->LookatPos[2], Camera->UpVector[0], Camera->UpVector[1], Camera->UpVector[2]);
+    LoadViewportLookAt(Camera, 0);
 
     if (FadeOutCounter2 == 0) {
 
@@ -959,8 +964,7 @@ void DrawRightScreen(void) {
     gSPPerspNormalize(DisplayListHead++, perspNorm);
     gSPMatrix(DisplayListHead++, VIRTUAL_TO_PHYSICAL(&DynamicP->MTXPersp[1]),
               G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-    guLookAt(&DynamicP->MTXLookAt[1], Camera->CameraPos[0], Camera->CameraPos[1], Camera->CameraPos[2], Camera->LookatPos[0],
-             Camera->LookatPos[1], Camera->LookatPos[2], Camera->UpVector[0], Camera->UpVector[1], Camera->UpVector[2]);
+    LoadViewportLookAt(Camera, 1);
 
     if (FadeOutCounter2 == 0) {
         gSPMatrix(DisplayListHead++, VIRTUAL_TO_PHYSICAL(&DynamicP->MTXLookAt[1]),
@@ -1022,8 +1026,7 @@ void DrawUpScreen(void) {
     gSPPerspNormalize(DisplayListHead++, perspNorm);
     gSPMatrix(DisplayListHead++, VIRTUAL_TO_PHYSICAL(&DynamicP->MTXPersp[0]),
               G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-    guLookAt(&DynamicP->MTXLookAt[0], Camera->CameraPos[0], Camera->CameraPos[1], Camera->CameraPos[2], Camera->LookatPos[0],
-             Camera->LookatPos[1], Camera->LookatPos[2], Camera->UpVector[0], Camera->UpVector[1], Camera->UpVector[2]);
+    LoadViewportLookAt(Camera, 0);
 
     if (FadeOutCounter2 == 0) {
 
@@ -1086,8 +1089,7 @@ void DrawDownScreen(void) {
     gSPPerspNormalize(DisplayListHead++, perspNorm);
     gSPMatrix(DisplayListHead++, VIRTUAL_TO_PHYSICAL(&DynamicP->MTXPersp[1]),
               G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-    guLookAt(&DynamicP->MTXLookAt[1], Camera->CameraPos[0], Camera->CameraPos[1], Camera->CameraPos[2], Camera->LookatPos[0],
-             Camera->LookatPos[1], Camera->LookatPos[2], Camera->UpVector[0], Camera->UpVector[1], Camera->UpVector[2]);
+    LoadViewportLookAt(Camera, 1);
 
     if (FadeOutCounter2 == 0) {
         gSPMatrix(DisplayListHead++, VIRTUAL_TO_PHYSICAL(&DynamicP->MTXLookAt[1]),
@@ -1146,8 +1148,7 @@ void DrawUpLeftScreen(void) {
     gSPPerspNormalize(DisplayListHead++, perspNorm);
     gSPMatrix(DisplayListHead++, VIRTUAL_TO_PHYSICAL(&DynamicP->MTXPersp[0]),
               G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-    guLookAt(&DynamicP->MTXLookAt[0], Camera->CameraPos[0], Camera->CameraPos[1], Camera->CameraPos[2], Camera->LookatPos[0],
-             Camera->LookatPos[1], Camera->LookatPos[2], Camera->UpVector[0], Camera->UpVector[1], Camera->UpVector[2]);
+    LoadViewportLookAt(Camera, 0);
 
     if (FadeOutCounter2 == 0) {
         gSPMatrix(DisplayListHead++, VIRTUAL_TO_PHYSICAL(&DynamicP->MTXLookAt[0]),
@@ -1207,8 +1208,7 @@ void DrawUpRightScreen(void) {
     gSPMatrix(DisplayListHead++, VIRTUAL_TO_PHYSICAL(&DynamicP->MTXPersp[1]),
               G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
 
-    guLookAt(&DynamicP->MTXLookAt[1], Camera->CameraPos[0], Camera->CameraPos[1], Camera->CameraPos[2], Camera->LookatPos[0],
-             Camera->LookatPos[1], Camera->LookatPos[2], Camera->UpVector[0], Camera->UpVector[1], Camera->UpVector[2]);
+    LoadViewportLookAt(Camera, 1);
     if (FadeOutCounter2 == 0) {
         gSPMatrix(DisplayListHead++, VIRTUAL_TO_PHYSICAL(&DynamicP->MTXLookAt[1]),
                   G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
@@ -1267,8 +1267,7 @@ void DrawDownLeftScreen(void) {
     gSPPerspNormalize(DisplayListHead++, perspNorm);
     gSPMatrix(DisplayListHead++, VIRTUAL_TO_PHYSICAL(&DynamicP->MTXPersp[2]),
               G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-    guLookAt(&DynamicP->MTXLookAt[2], Camera->CameraPos[0], Camera->CameraPos[1], Camera->CameraPos[2], Camera->LookatPos[0],
-             Camera->LookatPos[1], Camera->LookatPos[2], Camera->UpVector[0], Camera->UpVector[1], Camera->UpVector[2]);
+    LoadViewportLookAt(Camera, 2);
     if (FadeOutCounter2 == 0) {
         gSPMatrix(DisplayListHead++, VIRTUAL_TO_PHYSICAL(&DynamicP->MTXLookAt[2]),
                   G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);
@@ -1337,8 +1336,7 @@ void DrawDownRightScreen(void) {
     gSPPerspNormalize(DisplayListHead++, perspNorm);
     gSPMatrix(DisplayListHead++, VIRTUAL_TO_PHYSICAL(&DynamicP->MTXPersp[3]),
               G_MTX_NOPUSH | G_MTX_LOAD | G_MTX_PROJECTION);
-    guLookAt(&DynamicP->MTXLookAt[3], Camera->CameraPos[0], Camera->CameraPos[1], Camera->CameraPos[2], Camera->LookatPos[0],
-             Camera->LookatPos[1], Camera->LookatPos[2], Camera->UpVector[0], Camera->UpVector[1], Camera->UpVector[2]);
+    LoadViewportLookAt(Camera, 3);
     if (FadeOutCounter2 == 0) {
         gSPMatrix(DisplayListHead++, VIRTUAL_TO_PHYSICAL(&DynamicP->MTXLookAt[3]),
                   G_MTX_NOPUSH | G_MTX_MUL | G_MTX_PROJECTION);

@@ -1,7 +1,7 @@
 /*
  * This file originates from the standard Nintendo 64 SDK libultra src
- * directory, and it used exclusively when building with the Fast3DEX2
- * microcode. Not not using it breaks environment mapping.
+ * directory. F3DEX 0.95 spherical environment mapping needs this fill
+ * for gSPLookAt. Not using it breaks environment mapping.
  *
  * Apart from the modifications listed below, this file is unmodified.
  */
