@@ -1,1 +1,1 @@
-None (2026-12-02 01:50 ET OverKart DEBUG=0 build, PASS).
+None (2026-12-08 18:58 ET OverKart DEBUG=0 build, PASS; guLookAtReflect from the 18:40 run resolved by linking guLookAtRef.o in mk64.ld).

@@ -4,24 +4,9 @@ This decompilation of Mario Kart 64 integrates the OverKart V8 / Tarmac Communit
 This repository does not contain assets. Compiling requires asset extraction from a prior copy of the game.
 
 
-## Quick Start
-
-```
-git submodule update --init --recursive
-OR
-git clone https://github.com/n64decomp/mk64 --recurse-submodules
-```
-Extract assets
-```
-make -C tools -j
-make assets -j
-make -j
-```
-
 ## Building
 
-Build instructions located in the [API docs](https://n64decomp.github.io/mk64/compiling.html)  
-See also, the comprehensive API and documentation which includes an overview of the code-base while also discussing significant concepts, features, and modding.
+See **[BUILDING.md](BUILDING.md)** for step-by-step instructions to extract assets and build.
 
 ## Current State
 

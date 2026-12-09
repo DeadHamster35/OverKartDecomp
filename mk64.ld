@@ -213,6 +213,7 @@ SECTIONS
       BUILD_DIR/src/os/guScaleF.o(.text*);
       BUILD_DIR/src/os/guPerspectiveF.o(.text*);
       BUILD_DIR/src/os/guLookAtF.o(.text*);
+      BUILD_DIR/src/os/guLookAtRef.o(.text*);
       BUILD_DIR/src/os/guTranslateF.o(.text*);
       BUILD_DIR/src/os/osSyncPrintf.o(.text*);
       BUILD_DIR/src/os/guMtxCatL.o(.text*);
@@ -381,6 +382,7 @@ SECTIONS
       BUILD_DIR/src/os/guScaleF.o(.rodata*);
       BUILD_DIR/src/os/guPerspectiveF.o(.rodata*);
       BUILD_DIR/src/os/guLookAtF.o(.rodata*);
+      BUILD_DIR/src/os/guLookAtRef.o(.rodata*);
       BUILD_DIR/src/os/osAiSetFrequency.o(.rodata*);
       BUILD_DIR/asm/os/__osException.o(.rodata*);
       BUILD_DIR/src/os/__osViSwapContext.o(.rodata*);
